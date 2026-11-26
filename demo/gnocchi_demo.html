@@ -92,12 +92,37 @@ footer{padding-block:40px 0;color:var(--muted);font-size:14px;display:grid;gap:1
 .act{font-weight:700;font-size:15px;color:var(--accent)}
 /* department tabs */
 [hidden]{display:none !important}
+.ask{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ask input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ask form button{font-family:var(--mono);font-size:13px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--soft);cursor:pointer;min-height:32px}
+.chips button:hover{border-color:var(--accent)}
+.reply{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.reply .you{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.reply ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.reply li button{font-family:var(--mono);font-size:12px;color:var(--cmp);background:none;border:0;padding:0 0 0 6px;cursor:pointer}
+.qview{max-width:1180px;margin:0 auto;padding-top:28px;display:grid;gap:22px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.qgrid .qh{position:sticky;top:52px;z-index:3;background:var(--bg);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+.qgrid .qq{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.qgrid .qq b{font-size:17px;line-height:1.3}
+.qgrid .qa{padding:14px 12px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:grid;gap:4px;align-content:start;min-width:0}
+.qa .qbig{font-size:22px;font-weight:700;line-height:1.15;color:var(--accent);font-family:var(--display)}
+.qa p{margin:0;font-size:13.5px;color:var(--soft)}
+.qa button{justify-self:start;margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--cmp);background:none;border:0;padding:4px 0;cursor:pointer;min-height:28px}
+.qa button:hover,.qa button:focus-visible{text-decoration:underline;outline:none}
+.qpartner{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--good);text-transform:uppercase}
+.qa .dl{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}.qgrid .qh{display:none}.qgrid .qa{border-left:0;padding-left:0}.qa .dl{display:block}.qgrid .qq{padding-bottom:4px;border-bottom:0}}
 .dtabs{display:flex;gap:4px;margin-left:12px}
 .dtabs button{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid #4A443D;background:transparent;color:#D9D1C5;cursor:pointer;min-height:32px}
 .dtabs button.on{background:#EE9A69;border-color:#EE9A69;color:#1F1C19}
 .dtabs button:focus-visible{outline:2px solid #EE9A69;outline-offset:2px}
 .deptview{max-width:1080px;margin:0 auto;padding-top:28px;display:grid;gap:22px}
-.deptview .synth{display:inline-flex;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--warn);background:var(--chip);border-radius:999px;padding:4px 10px;width:max-content}
+.synth{display:inline-flex;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--warn);background:var(--chip);border-radius:999px;padding:4px 10px;width:max-content}
 .dbar{display:grid;grid-template-columns:240px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
 .dbar .track{position:relative;height:16px;background:var(--chip);border-radius:3px}
 .dbar .track i{position:absolute;top:0;bottom:0;border-radius:3px}
@@ -257,7 +282,8 @@ footer{padding-block:8px 0}
   <span class="logo"><i></i>gnocchi</span>
   <span class="crumb" id="crumb">Reports / AI impact / Sales org · FY2025</span>
   <nav class="dtabs" role="tablist" aria-label="Department">
-    <button type="button" role="tab" data-d="sales" class="on" aria-selected="true">Sales</button>
+    <button type="button" role="tab" data-d="questions" class="on" aria-selected="true">Questions</button>
+    <button type="button" role="tab" data-d="sales" aria-selected="false">Sales</button>
     <button type="button" role="tab" data-d="support" aria-selected="false">Support</button>
     <button type="button" role="tab" data-d="hr" aria-selected="false">HR</button>
   </nav>
@@ -265,6 +291,7 @@ footer{padding-block:8px 0}
   <span class="st">Demo tenant</span>
   <span class="st ok">● Run complete</span>
 </header>
+<div class="qview" id="qview"></div>
 <div class="deptview" id="deptview" hidden></div>
 <div class="shell" id="salesview">
 <aside class="side" id="rail" aria-label="Report steps"></aside>
@@ -1064,38 +1091,113 @@ $("checktbl").innerHTML = `<tr><th>Planted in the synthetic data</th><th>What wa
       <span class="eyebrow">AI impact report · ${esc(d.name)} · Jan–Dec 2025</span>
       <h1>What did each AI investment move?</h1><p class="lead">${esc(d.lead)}</p>
       <div class="summary">${d.stats.map(([b,t]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div></section>
-    <section class="card step"><div class="card-head"><span class="num">01</span><h2>Discover: the AI ${esc(d.name.toLowerCase())} runs, direct and indirect</h2><p>Agents that act under their own identity are direct; tools people use are indirect. Built or bought, each is one investment.</p></div>
+    <section class="card step" id="d-discover"><div class="card-head"><span class="num">01</span><h2>Discover: the AI ${esc(d.name.toLowerCase())} runs, direct and indirect</h2><p>Agents that act under their own identity are direct; tools people use are indirect. Built or bought, each is one investment.</p></div>
       <div class="panel tbl"><table><tr><th>AI investment</th><th>Built / bought</th><th>Type</th><th>What it leaves on records</th><th class="num">Annual cost</th><th>Teams</th></tr>
       ${d.inventory.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.kind)}</td><td>${esc(x.type)}</td><td>${esc(x.writes)}</td><td class="num">${money(x.cost)}</td><td>${esc(x.teams)}</td></tr>`).join("")}</table></div></section>
-    <section class="card step"><div class="card-head"><span class="num">03</span><h2>Map: the fields that carry each key result’s progress</h2><p>For each key result: what is measured, how it is combined, which rows count, and the date that places each record in a period.</p></div>
+    <section class="card step" id="d-map"><div class="card-head"><span class="num">03</span><h2>Map: the fields that carry each key result’s progress</h2><p>For each key result: what is measured, how it is combined, which rows count, and the date that places each record in a period.</p></div>
       <div class="panel tbl"><table><tr><th>Key result</th><th>Fields that carry progress</th><th>Action</th><th>Rows that count</th><th>Period set by</th><th>Grain</th></tr>
       ${d.map.map(m => m.blind ? `<tr><td><b>${esc(m.kr)}</b></td><td colspan="5"><span class="tag blind">Blind spot</span> <span class="muted">${esc(m.blind)}</span></td></tr>` :
         `<tr><td><b>${esc(m.kr)}</b><br><span class="muted" style="font-size:12px">on ${esc(m.record)}</span></td>
          <td>${m.duration ? `<span class="fld">${esc(m.fields[0])}</span> − <span class="fld">${esc(m.fields[1])}</span><br><span class="muted" style="font-size:12px">duration per record</span>` : m.fields.map(f => `<span class="fld">${esc(f)}</span>`).join(" ")}</td>
          <td><span class="act">${esc(m.action)}</span><br><span class="muted" style="font-size:12px">${esc(m.why)}</span></td>
          <td>${m.rows.map(f => `<span class="fld f2">${esc(f)}</span>`).join(" ")}</td><td><span class="fld">${esc(m.date)}</span></td><td>${esc(m.grain)}</td></tr>`).join("")}</table></div></section>
-    <section class="card step"><div class="card-head"><span class="num">04</span><h2>Learn: what moves ${esc(I.kr.toLowerCase())}</h2><p>From the year’s records, controlling for team and month. Bars show ${esc(I.unit)} added or saved.</p></div>
+    <section class="card step" id="d-learn"><div class="card-head"><span class="num">04</span><h2>Learn: what moves ${esc(I.kr.toLowerCase())}</h2><p>From the year’s records, controlling for team and month. Bars show ${esc(I.unit)} added or saved.</p></div>
       <div class="panel">${d.drivers.map(x => `<div class="dbar"><span><b>${esc(x.driver)}</b> <span class="muted">${esc(x.per)}</span></span><div class="track"><span class="zero" style="left:50%"></span><i style="left:${Math.min(50,dx(x.v))}%;width:${Math.abs(dx(x.v)-50)}%;background:${x.v<0?"var(--good)":"var(--accent)"}"></i></div><span class="num">${sgn(x.v)} ${esc(x.unit)}</span></div>`).join("")}</div></section>
-    <section class="card step"><div class="card-head"><span class="num">5b</span><h2>Link map: top-down, bottom-up, between</h2><p>The same three streams as Sales, on ${esc(d.name.toLowerCase())} records.</p></div>
+    <section class="card step" id="d-linkmap"><div class="card-head"><span class="num">5b</span><h2>Link map: top-down, bottom-up, between</h2><p>The same three streams as Sales, on ${esc(d.name.toLowerCase())} records.</p></div>
       <div class="dfunnel">
         <div class="stream td"><span class="eyebrow">Top-down</span><div class="stack"><div class="sbox"><b>${n(L.scope)}</b><span>records behind the target</span></div><div class="sbox"><b>${n(L.matter)}</b><span>${esc(L.td_label)}</span></div><div class="sbox hl"><b>${n(L.traced)}</b><span>${esc(L.trace_label)}</span></div></div></div>
         <div class="stream mid"><span class="eyebrow">Between</span><div class="stack"><div class="sbox"><b>✓</b><span>Known links from top-down set the bar for the bottom-up matcher</span></div><div class="sbox hl"><b>→</b><span>Only the strongest links go to the impact test below</span></div></div></div>
         <div class="stream bu"><span class="eyebrow">Bottom-up</span><div class="stack"><div class="sbox"><b>AI</b><span>${esc(L.bu_label)}</span></div></div></div>
       </div></section>
-    <section class="card step"><div class="card-head"><span class="num">07</span><h2>Prove: ${esc(I.tool)} on ${esc(I.kr.toLowerCase())}</h2><p>${esc(I.method)}</p></div>
+    <section class="card step" id="d-prove"><div class="card-head"><span class="num">07</span><h2>Prove: ${esc(I.tool)} on ${esc(I.kr.toLowerCase())}</h2><p>${esc(I.method)}</p></div>
       <div class="grid2"><div class="result"><span class="eyebrow">Impact</span><span class="big">${sgn(I.est)} ${esc(I.unit)}</span><p>90% range ${sgn(I.lo)} to ${sgn(I.hi)} ${esc(I.unit)}, ${n(I.n)} records. Planted effect: ${sgn(I.truth)} ${esc(I.unit)}, inside the range.</p></div>
       <div class="panel"><svg viewBox="0 0 400 90" style="width:100%" role="img" aria-label="Impact estimate with 90% range"><line x1="200" y1="10" x2="200" y2="70" stroke="currentColor" stroke-width="1.5"/><line x1="${sx(I.lo)*4}" y1="40" x2="${sx(I.hi)*4}" y2="40" stroke="var(--good)" stroke-width="6" stroke-linecap="round"/><circle cx="${sx(I.est)*4}" cy="40" r="9" fill="var(--good)"/><line x1="${sx(I.truth)*4}" y1="22" x2="${sx(I.truth)*4}" y2="58" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3"/><text x="200" y="86" text-anchor="middle" font-size="11" fill="currentColor">no effect</text><text x="${sx(I.truth)*4}" y="16" text-anchor="middle" font-size="11" fill="currentColor">planted</text></svg></div></div></section>
-    <section class="card step"><div class="card-head"><span class="num">09</span><h2>Decide</h2><p>One call per investment.</p></div>
+    <section class="card step" id="d-decide"><div class="card-head"><span class="num">09</span><h2>Decide</h2><p>One call per investment.</p></div>
       <div class="panel tbl"><table><tr><th>AI investment</th><th>Decision</th><th>Why</th></tr>${d.decisions.map(([a,b,c]) => `<tr><td><b>${esc(a)}</b></td><td><span class="tag l1">${esc(b)}</span></td><td>${esc(c)}</td></tr>`).join("")}</table></div>
-      <p class="muted" style="font-size:13px">A preview: the Sales tab shows every step in full, including the live map, build lineage, momentum and the judge experiment.</p></section>`;
+      <p class="muted" style="font-size:13px">The Sales tab also shows the live map, build lineage, momentum and the judge experiment.</p></section>`;
   }
-  const sales = $("salesview"), dv = $("deptview"), crumb = $("crumb"), salesCrumb = crumb.textContent;
-  document.querySelectorAll(".dtabs button").forEach(b => b.addEventListener("click", () => {
-    const k = b.dataset.d;
-    document.querySelectorAll(".dtabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    if (k === "sales") { sales.hidden = false; dv.hidden = true; crumb.textContent = salesCrumb; }
-    else { dv.innerHTML = page(DP[k]); dv.hidden = false; sales.hidden = true; crumb.textContent = DP[k].crumb; }
-    window.scrollTo(0, 0);
-  }));
+  const sales = $("salesview"), dv = $("deptview"), qv = $("qview"), crumb = $("crumb"), salesCrumb = crumb.textContent;
+  const SP = DP.support, H = DP.hr, R = D.report;
+  const sum = a => a.reduce((t, x) => t + x.cost, 0);
+  const rng = I => `90% range ${sgn(I.lo)} to ${sgn(I.hi)}`;
+  const drv = (d, key) => d.drivers.find(x => x.driver.toLowerCase().includes(key));
+  const blind = d => d.map.find(m => m.blind);
+  const sBlind = D.map.find(m => m.blind_spot);
+  const lag = D.find.filter(f => f.days_at_stake >= 3).map(f => f.team);
+  const ex = R.find(r => r.name.includes("other")) || {};
+  const kb = drv(SP, "kb"), late = drv(H, "late");
+  const Q = [
+    {q: "Which AI tools are lifting our KPIs, and by how much?", partner: "support",
+     sales: ["−7.4 days", `AI SDR agent on the new-deal cycle (90% range −10.2 to −4.6)`, "prove"],
+     support: [`${sgn(SP.impact.est)} h`, `Auto-triage agent on median resolution time (${rng(SP.impact)} h)`, "d-prove"],
+     hr: [`${sgn(H.impact.est)} days`, `Interview scheduling agent on time to hire (${rng(H.impact)} days)`, "d-prove"]},
+    {q: "Where should we scale next to get the biggest lift?",
+     sales: ["NA West, LATAM", "Next waves for the AI SDR agent, in the same staggered rollout", "conclude"],
+     support: ["Billing", "The one support team still without auto-triage", "d-decide"],
+     hr: ["Campus", "The one hiring team still without the scheduling agent", "d-decide"]},
+    {q: "Where are teams missing a step that moves their targets?",
+     sales: ["~4 days per deal", `${lag.join(" and ")} rarely bring a solutions engineer in before the proposal`, "find"],
+     support: [`${sgn(kb.v)} h per ticket`, "when a knowledge-base article is linked; most tickets still go without one", "d-learn"],
+     hr: [`${sgn(late.v)} days per hire`, "when hiring-manager feedback comes in late", "d-learn"]},
+    {q: "Where is AI used heavily but shows no lift in target attainment yet?",
+     sales: ["97% unlinked", "ChatGPT Enterprise sessions that touch no deal; active seats fell from 100% to 40%", "momentum"],
+     support: ["Reply copilot", "Used daily, but its lift on CSAT isn’t separable yet; a six-week holdout settles it", "d-decide"],
+     hr: ["Resume screening", "Writes a stage on every candidate, yet screened-in candidates aren’t hired faster", "d-decide"]},
+    {q: "Where are we paying twice for the same AI capability?",
+     sales: [money(D.duplicate.wasted_cost), `Two teams built the same deal-summary bot; ${Math.round(D.duplicate.share_near_identical*100)}% of sessions near-identical`, "discover"],
+     support: [money(SP.inventory.find(x => x.name.includes("KB")).cost), "The KB article summarizer duplicates the knowledge-base tool", "d-decide"],
+     hr: [money(H.inventory.find(x => x.name.includes("Job")).cost), "The job description writer: one team, a few uses a month; ChatGPT covers it", "d-decide"]},
+    {q: "What should we expand, fix or retire at renewal?",
+     sales: [`${money(D.totals.avoided)} of ${money(D.totals.ai_spend)}`, `AI spend avoided across ${R.length} calls`, "conclude"],
+     support: [`${money(SP.inventory.find(x => x.name.includes("KB")).cost)} of ${money(sum(SP.inventory))}`, `Avoided across ${SP.decisions.length} calls: ${SP.decisions.map(x => x[1].toLowerCase()).join(", ")}`, "d-decide"],
+     hr: [`${money(H.inventory.find(x => x.name.includes("Job")).cost)} of ${money(sum(H.inventory))}`, `Avoided across ${H.decisions.length} calls: ${H.decisions.map(x => x[1].toLowerCase()).join(", ")}`, "d-decide"]},
+    {q: "Which targets can’t we see yet?",
+     sales: [`1 of ${D.map.length} key results`, "Onboarding satisfaction: no CRM record holds it", "map"],
+     support: [`1 of ${SP.map.length} key results`, blind(SP).blind, "d-map"],
+     hr: [`1 of ${H.map.length} key results`, blind(H).blind, "d-map"]}
+  ];
+  const KW = [["lift","kpi","impact","working","work","deliver","moving","move","effect","how much","help","worth","pay off","paying off","value","roi","effective","faster","resolution","time to"],["scale","expand","next","grow","roll out","rollout","where else"],["missing","gap","step","lag","behind","slow","driver"],["no lift","unused","heavy","waste","not working","adoption","fading","shelfware","linked"],["twice","duplicate","overlap","paying","same","redundant"],["renewal","retire","cut","fix","decide","budget","spend","save","avoid"],["blind","can\u2019t see","cannot see","missing data","visibility","target","no data"]];
+  Q.forEach((r, i) => r.kw = KW[i]);
+  const DN = {sales: "Sales", support: "Support", hr: "HR"};
+  function qpage(){
+    return `<section class="overview step"><span class="synth">● All data in this demo is synthetic</span>
+      <span class="eyebrow">AI impact · Sales, Support and HR · Jan–Dec 2025</span>
+      <h1>The questions teams ask about their AI, answered</h1>
+      <p class="lead">Each row is a question from the field; each column is a department. Every answer links to the drill-down that proves it.</p></section>
+      <div class="ask"><span class="eyebrow">Ask Gnocchi</span>
+        <form id="askf"><input id="askq" type="text" placeholder="Ask about your AI, e.g. “Is our support agent actually helping?”" aria-label="Ask Gnocchi a question"><button type="submit">Ask</button></form>
+        <div class="chips">${Q.map((r, i) => `<button type="button" data-q="${i}">${esc(r.q)}</button>`).join("")}</div>
+        <div class="reply" id="askr" hidden></div>
+        <p class="muted" style="font-size:12px;margin:0">Demo: questions are matched to this tenant’s finished analysis; in production a model answers over the same evidence.</p></div>
+      <div class="qgrid" role="table" aria-label="Questions and answers by department">
+      <span class="qh" role="columnheader">Question</span>${Object.values(DN).map(x => `<span class="qh" role="columnheader">${x}</span>`).join("")}
+      ${Q.map(r => `<div class="qq" role="rowheader"><b>${esc(r.q)}</b>${r.partner ? `<span class="qpartner">● Asked by a design partner’s ${DN[r.partner].toLowerCase()} team</span>` : ""}</div>` +
+        Object.keys(DN).map(k => { const [a, t, go] = r[k]; return `<div class="qa" role="cell"><span class="dl">${DN[k]}</span><span class="qbig">${esc(a)}</span><p>${esc(t)}</p><button type="button" data-go="${k}#${go}">Drill down →</button></div>`; }).join("")).join("")}
+      </div>`;
+  }
+  qv.innerHTML = qpage();
+  function answer(text){
+    const t = text.toLowerCase(); let best = -1, bs = 0;
+    Q.forEach((r, i) => { const sc = r.kw.reduce((a, k) => a + (t.includes(k) ? k.length : 0), 0); if (sc > bs) { bs = sc; best = i; } });
+    const only = ["sales","support","hr"].filter(k => t.includes(k) || (k === "hr" && /hiring|recruit|people/.test(t)) || (k === "support" && /ticket|agent|triage/.test(t) && !t.includes("sales")));
+    const box = $("askr"); box.hidden = false;
+    if (best < 0 && /agent|copilot|chatgpt|ai|tool|triage|sdr/.test(t)) best = 0;
+    if (best < 0) { box.innerHTML = `<span class="you">You asked: ${esc(text)}</span><p>I can answer questions about which AI moves your targets, where to scale, gaps, overlap, renewals and blind spots. Try one of the questions above.</p>`; return; }
+    const r = Q[best], ks = only.length ? only : ["sales","support","hr"];
+    box.innerHTML = `<span class="you">You asked: ${esc(text)}</span><b>${esc(r.q)}</b><ul>${ks.map(k => `<li><b>${DN[k]}:</b> ${esc(r[k][0])}. ${esc(r[k][1])}.<button type="button" data-go="${k}#${r[k][2]}">Show the evidence →</button></li>`).join("")}</ul>`;
+  }
+  qv.addEventListener("submit", e => { if (e.target.id !== "askf") return; e.preventDefault(); const v = $("askq").value.trim(); if (v) answer(v); });
+  qv.addEventListener("click", e => { const c = e.target.closest("button[data-q]"); if (c) { const q = Q[+c.dataset.q].q; $("askq").value = q; answer(q); } });
+  function show(k, anchor){
+    document.querySelectorAll(".dtabs button").forEach(x => { const on = x.dataset.d === k; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+    qv.hidden = k !== "questions"; sales.hidden = k !== "sales";
+    if (k === "support" || k === "hr") { dv.innerHTML = page(DP[k]); dv.hidden = false; crumb.textContent = DP[k].crumb; }
+    else { dv.hidden = true; crumb.textContent = k === "sales" ? salesCrumb : "Reports / AI impact / Questions · FY2025"; }
+    const el = anchor && document.getElementById(anchor);
+    if (el) el.scrollIntoView({block: "start"}); else window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".dtabs button").forEach(b => b.addEventListener("click", () => show(b.dataset.d)));
+  qv.addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (!b) return; const [k, a] = b.dataset.go.split("#"); show(k, a); });
+  show("questions");
 })();
 </script>
