@@ -240,7 +240,7 @@ def main() -> None:
                    "a": f"Less than other teams: its tickets are mostly payouts and pricing, where the agent saves about {gain:.1f} minutes per ticket, roughly {gain * pb_vol / 60 / FTE_HOURS:.1f} agents’ time a year. Start with pricing questions only.", "go": "sp-dig"})
     out = {
         "name": "Support", "crumb": "Reports / AI impact / Support org · FY2025",
-        "company": "A hospitality platform for small property owners",
+        "company": "A hospitality platform",
         "lead": "Gnocchi read the ticketing system, the support targets and the AI agent’s conversation logs. The agent answers hosts first and hands what it can’t solve to one of 200 human agents in six support teams.",
         "agent": "AI first-line agent", "headcount": 200, "tickets": int(len(df) * W),
         "teams": [{"team": t, "headcount": TEAMS[t][0], "live": TEAMS[t][1]} for t in teams],
