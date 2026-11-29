@@ -130,6 +130,8 @@ footer{padding-block:40px 0;color:var(--muted);font-size:14px;display:grid;gap:1
 .ab .tr .goal{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)} .ab .tr .wo,.ab .tr .w{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;transform:translateX(-7px)}
 .ab .tr .wo{border:2px solid var(--muted);background:var(--bg)} .ab .tr .w{background:var(--accent)} .ab .tr .arr{position:absolute;top:10px;height:2px;background:var(--accent)}
 @media (max-width:860px){.raised{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp3{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}}
+.divider{max-width:1180px;margin:8px auto 0;padding:18px 0 0;border-top:2px solid var(--ink);display:grid;gap:4px}
+.divider h2{margin:0;font-size:22px} .divider p{margin:0;color:var(--soft);font-size:14px}
 .qview{max-width:1180px;margin:0 auto;padding-top:28px;display:grid;gap:22px}
 .qgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
 .qgrid .qh{position:sticky;top:52px;z-index:3;background:var(--bg);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -612,11 +614,11 @@ $("summary").innerHTML = [
 
 // rail
 const PL = Object.fromEntries(D.pipeline.map(p => [p[0], p]));
-const steps = [["overview","·","Summary",""],["live","●","Live map","daily run"],["processed","0","Processed",`${D.processed.length} sources`],
+const steps = [["overview","·","Summary",""],["answers","?","Answers","7 questions answered"],["live","●","Live map","daily run"],["processed","0","Processed",`${D.processed.length} sources`],
   ["discover","1","Discover",PL.Discover[2]],["classify","2","Classify",PL.Classify[2]],["map","3","Map",PL.Map[2]],
   ["learn","4","Learn",PL.Learn[2]],["trace","5","Trace",PL.Trace[2]],["linkmap","↕","Link map","top-down · between · bottom-up"],["momentum","6","Momentum",PL.Momentum[2]],
   ["prove","7","Prove",PL.Prove[2]],["find","8","Find",PL.Find[2]],["conclude","9","Conclude",PL.Conclude[2]],["check","A","Appendix","planted vs found"],["judge","B","Model judge","experiment"]];
-$("rail").innerHTML = `<span class="lab">Report steps</span>` + steps.map(([id,n,l,o]) => `<a href="#${id}" data-id="${id}" class="${/^\d$/.test(n)?"done":""}"><span class="n">${/^\d$/.test(n)?"✓":n}</span><span><b>${/^\d$/.test(n)?n+" · ":""}${l}</b>${o?`<small>${esc(o)}</small>`:""}</span></a>`).join("");
+$("rail").innerHTML = (`<span class="lab">Report steps</span>` + steps.map(([id,n,l,o]) => `<a href="#${id}" data-id="${id}" class="${/^\d$/.test(n)?"done":""}"><span class="n">${/^\d$/.test(n)?"✓":n}</span><span><b>${/^\d$/.test(n)?n+" · ":""}${l}</b>${o?`<small>${esc(o)}</small>`:""}</span></a>`).join("")).replace('<a href="#live"', '<span class="lab" style="margin-top:14px">How Gnocchi got there</span><a href="#live"');
 const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("#rail a").forEach(a => a.classList.toggle("on", a.dataset.id === e.target.id)); }), {rootMargin: "-30% 0px -60% 0px"});
 document.querySelectorAll(".step").forEach(s => io.observe(s));
 
@@ -1162,6 +1164,7 @@ $("checktbl").innerHTML = `<tr><th>Planted in the synthetic data</th><th>What wa
       <div class="summary"><div class="stat"><b>${S.headcount}</b><span>human support agents in six support teams, three shifts</span></div><div class="stat"><b>${Math.round(S.tickets/1000)}K</b><span>tickets in 2025</span></div><div class="stat"><b>${pts(d.human_min.est)} min</b><span>human time per ticket where the agent is live</span></div><div class="stat"><b>~${Math.round(S.fte_run)} of ${S.headcount}</b><span>agents’ handling time freed, Q4 run rate</span></div></div></section>
     <section class="card step" id="sp-raised"><div class="card-head"><span class="num">00</span><h2>Raised by Gnocchi from your results</h2><p>After reading the targets, the ticket history and the agent’s logs, Gnocchi checks which targets each team hit or missed and asks the questions that follow, before anyone does.</p></div>
       <div class="raised">${S.raised.map(r => `<div class="rq"><span class="rt ${rt(r)}">${esc(r.tag)}</span><b>${esc(r.q)}</b><p>${esc(r.a)}</p><button type="button" data-sp="${r.go}">Show the evidence →</button></div>`).join("")}</div></section>
+    ${DIVIDER}
     <section class="card step" id="sp-targets"><div class="card-head"><span class="num">01</span><h2>Targets: which support team hit what in Q4, with and without the agent</h2><p>Each cell is the support team’s Q4 result. Below it, Gnocchi’s estimate without the agent, from the rollout comparison in step 02.</p></div>
       <div class="panel tbl"><table class="att"><tr><th>Support team</th>${T.map(t => `<th>${esc(t.metric)}<br><span style="text-transform:none;letter-spacing:0">goal ${esc(goalT(t))}</span></th>`).join("")}</tr>
       ${A.map(r => `<tr class="${r.scope === "Department" ? "dept" : ""}"><td><b>${esc(r.scope)}</b><small>${r.scope === "Department" ? "all 200 agents" : r.live_share ? "agent live" : "no agent"}</small></td>${T.map(t => { const c = r.cells[t.id]; return `<td><span class="v ${c.hit ? "ok" : "no"}">${c.hit ? "✓" : "✗"} ${fmtT(t.id, c.v)}</span>${r.live_share ? `<small>without agent ${fmtT(t.id, c.wo)}</small><small>${esc(c.verdict)}</small>` : ""}</td>`; }).join("")}</tr>`).join("")}</table></div></section>
@@ -1271,6 +1274,32 @@ $("checktbl").innerHTML = `<tr><th>Planted in the synthetic data</th><th>What wa
         Object.keys(DN).map(k => { const [a, t, go] = r[k]; return `<div class="qa" role="cell"><span class="dl">${DN[k]}</span><span class="qbig">${esc(a)}</span><p>${esc(t)}</p><button type="button" data-go="${k}#${go}">Drill down →</button></div>`; }).join("")).join("")}
       </div>`;
   }
+  function qaBlock(title, sub, items, num = "00", id = ""){
+    return `<section class="card step qa-top"${id ? ` id="${id}"` : ""}><div class="card-head"><span class="num">${num}</span><h2>${title}</h2><p>${sub}</p></div>
+      <div class="raised">${items.map(r => `<div class="rq"><span class="rt ${/Miss|Paying|No lift|Blind/.test(r.tag) ? "miss" : "hit"}">${esc(r.tag)}</span><b>${esc(r.q)}</b><p>${esc(r.a)}</p><button type="button" data-sp="${r.go}">Show the evidence →</button></div>`).join("")}</div></section>`;
+  }
+  const DIVIDER = `<div class="divider"><span class="eyebrow">How Gnocchi got there</span><h2>The evidence, step by step</h2><p>Everything below is the method behind the answers above: what Gnocchi read, how it linked AI to records and targets, and how it measured the change.</p></div>`;
+  const SQA = [
+    {tag: "Lift", q: "Is the AI SDR agent shortening our sales cycle?", a: "Yes. About 7.4 days off the new-deal cycle (90% range 4.6 to 10.2), measured where it went live against teams without it.", go: "prove"},
+    {tag: "Scale", q: "Where should we roll it out next?", a: "NA West and LATAM, in waves, so each new wave keeps the comparison honest.", go: "conclude"},
+    {tag: "Missed", q: "Why are APAC and LATAM deals slower?", a: `They rarely bring a solutions engineer in before the proposal, worth about 4 days per deal, and no AI helps with that step yet.`, go: "find"},
+    {tag: "Paying twice", q: "Are we paying twice for the same AI?", a: `Yes. Two teams built the same deal-summary bot; ${Math.round(D.duplicate.share_near_identical*100)}% of their sessions are near-identical. Merge them.`, go: "discover"},
+    {tag: "No lift", q: "Is ChatGPT Enterprise earning its seats in sales?", a: "Not yet. 97% of its sessions touch no deal and active seats fell from 100% to 40% over the year. Right-size at renewal.", go: "momentum"},
+    {tag: "Decide", q: "What should we change at renewal?", a: `Grow the two tools that move the cycle, consolidate and right-size the rest: about ${money(D.totals.avoided)} of ${money(D.totals.ai_spend)} in AI spend avoided.`, go: "conclude"},
+    {tag: "Blind spot", q: "Which key result can’t we see?", a: "Onboarding satisfaction: no CRM record holds it, so no team’s progress on it is visible.", go: "map"}];
+  const Hd = DP.hr, hdrv = k => Hd.drivers.find(x => x.driver.toLowerCase().includes(k));
+  const HQA = [
+    {tag: "Lift", q: "Is the interview scheduling agent cutting time to hire?", a: `Yes. ${sgn(Hd.impact.est)} days on median time to hire (90% range ${sgn(Hd.impact.lo)} to ${sgn(Hd.impact.hi)}), across hiring teams as it went live.`, go: "d-prove"},
+    {tag: "Scale", q: "Where should it go next?", a: "Campus hiring, the one team still without it.", go: "d-decide"},
+    {tag: "Missed", q: "What slows hiring down most?", a: `Late hiring-manager feedback adds about ${hdrv("late").v.toFixed(1)} days per hire; a panel within three days saves ${Math.abs(hdrv("panel").v).toFixed(1)}. No AI helps with feedback yet.`, go: "d-learn"},
+    {tag: "No lift", q: "Is the resume screening agent helping?", a: "Not visibly. It writes a stage on every candidate, but screened-in candidates aren’t hired faster. Check what it optimizes.", go: "d-decide"},
+    {tag: "Paying twice", q: "Are we paying twice for the same AI?", a: `The job description writer (${money(Hd.inventory.find(x => x.name.includes("Job")).cost)} a year) is used by one team a few times a month; ChatGPT covers it.`, go: "d-decide"},
+    {tag: "Blind spot", q: "Which target can’t we see?", a: "Candidate interview experience: no system records it. A short post-interview survey would.", go: "d-map"}];
+  {
+    const ov = $("overview");
+    ov.insertAdjacentHTML("afterend", qaBlock("Questions Gnocchi answers for Sales", "The answers first. The method that produced them follows below.", SQA, "00", "answers") + DIVIDER);
+    sales.addEventListener("click", e => { const b = e.target.closest("button[data-sp]"); if (b) { const el = document.getElementById(b.dataset.sp); if (el) el.scrollIntoView({block: "start"}); } });
+  }
   qv.innerHTML = qpage();
   function answer(text){
     const t = text.toLowerCase(); let best = -1, bs = 0;
@@ -1290,7 +1319,7 @@ $("checktbl").innerHTML = `<tr><th>Planted in the synthetic data</th><th>What wa
     document.querySelectorAll(".dtabs button").forEach(x => { const on = x.dataset.d === k; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
     qv.hidden = k !== "questions"; sales.hidden = k !== "sales";
     if (k === "support") { dv.innerHTML = spage(SUP); dv.hidden = false; crumb.textContent = SUP.crumb; abPaint(SUP, 0); }
-    else if (k === "hr") { dv.innerHTML = page(DP[k]); dv.hidden = false; crumb.textContent = DP[k].crumb; }
+    else if (k === "hr") { dv.innerHTML = page(DP[k]); dv.querySelector(".overview").insertAdjacentHTML("afterend", qaBlock("Questions Gnocchi answers for the People team", "The answers first. The method that produced them follows below.", HQA) + DIVIDER); dv.hidden = false; crumb.textContent = DP[k].crumb; }
     else { dv.hidden = true; crumb.textContent = k === "sales" ? salesCrumb : "Reports / AI impact / Questions · FY2025"; }
     const el = anchor && document.getElementById(anchor);
     if (el) el.scrollIntoView({block: "start"}); else window.scrollTo(0, 0);
