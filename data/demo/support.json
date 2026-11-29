@@ -1,0 +1,774 @@
+{
+ "name": "Support",
+ "crumb": "Reports / AI impact / Support org \u00b7 FY2025",
+ "company": "A hospitality platform for small property owners",
+ "lead": "Gnocchi read the ticketing system, the support targets and the AI agent\u2019s conversation logs. The agent answers hosts first and hands what it can\u2019t solve to one of 200 human agents in six teams.",
+ "agent": "AI first-line agent",
+ "headcount": 200,
+ "tickets": 720000,
+ "teams": [
+  {
+   "team": "EMEA English",
+   "headcount": 45,
+   "live": 3
+  },
+  {
+   "team": "EMEA Southern",
+   "headcount": 35,
+   "live": 5
+  },
+  {
+   "team": "Americas",
+   "headcount": 50,
+   "live": 6
+  },
+  {
+   "team": "APAC",
+   "headcount": 30,
+   "live": 9
+  },
+  {
+   "team": "Onboarding",
+   "headcount": 15,
+   "live": 4
+  },
+  {
+   "team": "Payments & Billing",
+   "headcount": 25,
+   "live": null
+  }
+ ],
+ "targets": [
+  {
+   "id": "ttr",
+   "kr": "Cut median time to resolution under 12 hours",
+   "metric": "Median time to resolution",
+   "unit": "h",
+   "goal": 12.0,
+   "better": "low"
+  },
+  {
+   "id": "fcr",
+   "kr": "Raise first-contact resolution to 70%",
+   "metric": "First-contact resolution",
+   "unit": "%",
+   "goal": 70.0,
+   "better": "high"
+  },
+  {
+   "id": "min",
+   "kr": "Cut human handling time 25% from Q1",
+   "metric": "Human minutes per ticket vs Q1",
+   "unit": "%",
+   "goal": -25.0,
+   "better": "low"
+  },
+  {
+   "id": "csat",
+   "kr": "Keep host CSAT at 4.5 or higher",
+   "metric": "Host CSAT",
+   "unit": "",
+   "goal": 4.5,
+   "better": "high"
+  },
+  {
+   "id": "esc",
+   "kr": "Keep escalations to tier 2 under 10%",
+   "metric": "Escalated to tier 2",
+   "unit": "%",
+   "goal": 10.0,
+   "better": "low"
+  }
+ ],
+ "attainment": [
+  {
+   "scope": "EMEA English",
+   "live_share": 1.0,
+   "cells": {
+    "ttr": {
+     "v": 9.49,
+     "wo": 22.64,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "fcr": {
+     "v": 67.09,
+     "wo": 57.54,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "min": {
+     "v": -30.23,
+     "wo": -5.63,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "csat": {
+     "v": 4.25,
+     "wo": 4.27,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent made no clear difference"
+    },
+    "esc": {
+     "v": 8.25,
+     "wo": 11.13,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    }
+   }
+  },
+  {
+   "scope": "EMEA Southern",
+   "live_share": 1.0,
+   "cells": {
+    "ttr": {
+     "v": 9.93,
+     "wo": 21.13,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "fcr": {
+     "v": 68.54,
+     "wo": 60.6,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "min": {
+     "v": -33.03,
+     "wo": -14.04,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "csat": {
+     "v": 4.26,
+     "wo": 4.28,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent made no clear difference"
+    },
+    "esc": {
+     "v": 8.23,
+     "wo": 10.54,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    }
+   }
+  },
+  {
+   "scope": "Americas",
+   "live_share": 1.0,
+   "cells": {
+    "ttr": {
+     "v": 10.17,
+     "wo": 20.83,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "fcr": {
+     "v": 66.71,
+     "wo": 57.77,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "min": {
+     "v": -32.1,
+     "wo": -13.0,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "csat": {
+     "v": 4.26,
+     "wo": 4.27,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent made no clear difference"
+    },
+    "esc": {
+     "v": 7.84,
+     "wo": 9.3,
+     "hit": true,
+     "hit_wo": true,
+     "verdict": "Hit, agent helped"
+    }
+   }
+  },
+  {
+   "scope": "APAC",
+   "live_share": 1.0,
+   "cells": {
+    "ttr": {
+     "v": 16.53,
+     "wo": 32.35,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "fcr": {
+     "v": 66.95,
+     "wo": 57.56,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "min": {
+     "v": -24.9,
+     "wo": -9.46,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "csat": {
+     "v": 4.26,
+     "wo": 4.24,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent made no clear difference"
+    },
+    "esc": {
+     "v": 8.27,
+     "wo": 9.54,
+     "hit": true,
+     "hit_wo": true,
+     "verdict": "Hit, agent helped"
+    }
+   }
+  },
+  {
+   "scope": "Onboarding",
+   "live_share": 1.0,
+   "cells": {
+    "ttr": {
+     "v": 2.13,
+     "wo": 6.6,
+     "hit": true,
+     "hit_wo": true,
+     "verdict": "Hit, agent helped"
+    },
+    "fcr": {
+     "v": 78.39,
+     "wo": 63.81,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "min": {
+     "v": -53.57,
+     "wo": -12.87,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "csat": {
+     "v": 4.42,
+     "wo": 4.37,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "esc": {
+     "v": 3.06,
+     "wo": 5.41,
+     "hit": true,
+     "hit_wo": true,
+     "verdict": "Hit, agent helped"
+    }
+   }
+  },
+  {
+   "scope": "Payments & Billing",
+   "live_share": 0.0,
+   "cells": {
+    "ttr": {
+     "v": 26.39,
+     "wo": 26.39,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "No agent here"
+    },
+    "fcr": {
+     "v": 50.03,
+     "wo": 50.03,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "No agent here"
+    },
+    "min": {
+     "v": 0.89,
+     "wo": 0.89,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "No agent here"
+    },
+    "csat": {
+     "v": 4.19,
+     "wo": 4.19,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "No agent here"
+    },
+    "esc": {
+     "v": 10.97,
+     "wo": 10.97,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "No agent here"
+    }
+   }
+  },
+  {
+   "scope": "Department",
+   "live_share": 0.88,
+   "cells": {
+    "ttr": {
+     "v": 12.19,
+     "wo": 23.86,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "fcr": {
+     "v": 65.99,
+     "wo": 57.8,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent narrowed the gap"
+    },
+    "min": {
+     "v": -27.86,
+     "wo": -10.22,
+     "hit": true,
+     "hit_wo": false,
+     "verdict": "Agent got it over the line"
+    },
+    "csat": {
+     "v": 4.26,
+     "wo": 4.26,
+     "hit": false,
+     "hit_wo": false,
+     "verdict": "Missed, agent made no clear difference"
+    },
+    "esc": {
+     "v": 8.09,
+     "wo": 9.72,
+     "hit": true,
+     "hit_wo": true,
+     "verdict": "Hit, agent helped"
+    }
+   }
+  }
+ ],
+ "dept": {
+  "human_min": {
+   "label": "Human minutes per ticket",
+   "est": -4.408324754615651,
+   "lo": -4.640915079909508,
+   "hi": -4.107096650380884
+  },
+  "log_res": {
+   "label": "Time to resolution",
+   "est": -0.7653673171273138,
+   "lo": -0.7994644071358307,
+   "hi": -0.7392186504752299
+  },
+  "fcr": {
+   "label": "First-contact resolution",
+   "est": 0.09334283541505345,
+   "lo": 0.08204472132925707,
+   "hi": 0.10576540564531914
+  },
+  "csat": {
+   "label": "Host CSAT",
+   "est": -0.001581313305933159,
+   "lo": -0.009833972461734944,
+   "hi": 0.007129119372906107
+  },
+  "esc": {
+   "label": "Escalated to tier 2",
+   "est": -0.01857646331534585,
+   "lo": -0.024670108992934273,
+   "hi": -0.011464756977884075
+  }
+ },
+ "base_min": 22.2,
+ "fte_run": 40.4,
+ "fte_year": 25.6,
+ "by_team": {
+  "EMEA English": [
+   -5.44465349765608,
+   -5.8794143575847615,
+   -5.009261436042571
+  ],
+  "EMEA Southern": [
+   -4.266912637416793,
+   -4.6810282057854025,
+   -3.8718650104429737
+  ],
+  "Americas": [
+   -4.206704560606515,
+   -4.556525839971677,
+   -3.901488487374437
+  ],
+  "APAC": [
+   -3.3756652001382537,
+   -3.674532465887301,
+   -2.8661470120056185
+  ],
+  "Onboarding": [
+   -7.206988558347146,
+   -7.783061759430257,
+   -6.834314415476139
+  ]
+ },
+ "by_shift": {
+  "Day": [
+   -3.9891430840809727,
+   -4.209160993985927,
+   -3.7122892038642803
+  ],
+  "Evening": [
+   -4.5763026475977195,
+   -4.863998285717407,
+   -4.302155068237982
+  ],
+  "Night & weekend": [
+   -5.681851888036094,
+   -5.925438595547604,
+   -5.373434156994312
+  ]
+ },
+ "by_type": {
+  "Booking changes": [
+   -5.986554867424565,
+   -6.174444680740225,
+   -5.660794845814757
+  ],
+  "Calendar & channel sync": [
+   -6.975529216941776,
+   -7.268366358893978,
+   -6.646014126222397
+  ],
+  "Listing setup": [
+   -7.323961821657643,
+   -7.694188750520997,
+   -7.007033516305335
+  ],
+  "Account & login": [
+   -4.427628310929207,
+   -4.678944815471296,
+   -4.231952951143881
+  ],
+  "Payouts & payments": [
+   -0.12048223799414699,
+   -0.5235713479522685,
+   0.2926869910959334
+  ],
+  "Guest disputes & damage": [
+   -0.3690929677510807,
+   -0.9388063135310009,
+   0.08963035020435235
+  ],
+  "Pricing & fees": [
+   -4.934581750709139,
+   -5.311020404268782,
+   -4.513344228290601
+  ]
+ },
+ "by_type_csat": {
+  "Booking changes": [
+   0.03313973227706156,
+   0.021834721998925367,
+   0.04753859798278432
+  ],
+  "Calendar & channel sync": [
+   0.016603794615408674,
+   -0.0020138064411189156,
+   0.03406198228490549
+  ],
+  "Listing setup": [
+   0.030416849414083725,
+   0.013697114522821498,
+   0.053349385128663725
+  ],
+  "Account & login": [
+   0.03234764749553249,
+   0.010541046654736088,
+   0.053077387104613113
+  ],
+  "Payouts & payments": [
+   -0.04113944869784392,
+   -0.057470219843948206,
+   -0.01636423738625213
+  ],
+  "Guest disputes & damage": [
+   -0.1105136587257547,
+   -0.13658381464504427,
+   -0.08704319144131877
+  ],
+  "Pricing & fees": [
+   0.01246875835881946,
+   -0.00875883763415314,
+   0.035343094702164145
+  ]
+ },
+ "exc": {
+  "types": [
+   "Booking changes",
+   "Pricing & fees",
+   "Payouts & payments"
+  ],
+  "touched": {
+   "n": 65292,
+   "min": 13.1,
+   "res": 8.3,
+   "fcr": 72.0,
+   "csat": 4.29,
+   "esc": 6.9
+  },
+  "before": {
+   "n": 107784,
+   "min": 19.8,
+   "res": 18.7,
+   "fcr": 55.0,
+   "csat": 4.27,
+   "esc": 9.2
+  },
+  "without": {
+   "n": 22212,
+   "min": 23.4,
+   "res": 26.4,
+   "fcr": 50.0,
+   "csat": 4.19,
+   "esc": 11.0
+  }
+ },
+ "exc_by_type": [
+  {
+   "type": "Booking changes",
+   "touched": 5.3,
+   "before": 14.9,
+   "resolved_by_ai": 58.0
+  },
+  {
+   "type": "Calendar & channel sync",
+   "touched": 12.2,
+   "before": 23.3,
+   "resolved_by_ai": 38.0
+  },
+  {
+   "type": "Listing setup",
+   "touched": 8.0,
+   "before": 19.1,
+   "resolved_by_ai": 51.0
+  },
+  {
+   "type": "Account & login",
+   "touched": 2.3,
+   "before": 9.7,
+   "resolved_by_ai": 73.0
+  },
+  {
+   "type": "Payouts & payments",
+   "touched": 26.1,
+   "before": 27.6,
+   "resolved_by_ai": 13.0
+  },
+  {
+   "type": "Guest disputes & damage",
+   "touched": 38.3,
+   "before": 40.8,
+   "resolved_by_ai": 5.0
+  },
+  {
+   "type": "Pricing & fees",
+   "touched": 8.5,
+   "before": 17.0,
+   "resolved_by_ai": 43.0
+  }
+ ],
+ "sim": {
+  "known_links": 319536,
+  "no_ticket": 54260,
+  "matched": 50437,
+  "right_known": 0.94,
+  "right_unique": 0.96,
+  "right_ambiguous": 0.71,
+  "ambiguous_share": 0.18,
+  "trusted": 41378,
+  "leads": 9059
+ },
+ "raised": [
+  {
+   "q": "How much of our 200 human agents\u2019 time did the AI agent free up?",
+   "kw": [
+    "free",
+    "capacity",
+    "headcount",
+    "200",
+    "reduce",
+    "fte",
+    "human agent",
+    "time",
+    "staff",
+    "save"
+   ],
+   "tag": "Capacity",
+   "a": "About 40 of 200 agents\u2019 handling time at the Q4 run rate (26 averaged over 2025, as teams went live), from 4.4 fewer human minutes per ticket. Payments & Billing, without the agent, saw none of it.",
+   "go": "sp-dept"
+  },
+  {
+   "q": "Did the AI agent get EMEA English over its median time to resolution target?",
+   "kw": [
+    "over the line",
+    "emea",
+    "hit",
+    "reach"
+   ],
+   "tag": "Hit thanks to the agent",
+   "a": "Yes. EMEA English reached 9.5 h against a goal of 12.0 h; without the agent Gnocchi estimates 22.6 h, a miss.",
+   "go": "sp-targets"
+  },
+  {
+   "kw": [
+    "apac",
+    "asia",
+    "miss",
+    "slow"
+   ],
+   "q": "APAC missed the median time to resolution target. Was the AI agent part of the problem?",
+   "tag": "Missed",
+   "a": "No. The agent went live in APAC only in September; it narrowed the gap (32.4 h without it, 16.5 h with it) but APAC started from the slowest queue and had only one quarter with the agent.",
+   "go": "sp-targets"
+  },
+  {
+   "kw": [
+    "first-contact",
+    "fcr",
+    "first contact",
+    "70%"
+   ],
+   "q": "First-contact resolution missed 70% across the department. How far did the AI agent get us?",
+   "tag": "Missed",
+   "a": "Most of the way: 66% with the agent, about 58% without it. Onboarding passed 70%; the rest stalled on payout and dispute tickets the agent can\u2019t close.",
+   "go": "sp-targets"
+  },
+  {
+   "q": "Which ticket types is the agent good at, and where should it hand off sooner?",
+   "kw": [
+    "ticket type",
+    "type",
+    "good at",
+    "hand off",
+    "dispute",
+    "payout",
+    "booking"
+   ],
+   "tag": "Ticket types",
+   "a": "Best on listing setup: 7.3 fewer human minutes per ticket. On payouts & payments and guest disputes it saves almost nothing (0.1 min) and costs CSAT, so route those to a person straight away.",
+   "go": "sp-where"
+  },
+  {
+   "q": "Does the night shift get more from the agent than the day shift?",
+   "kw": [
+    "night",
+    "shift",
+    "weekend",
+    "evening"
+   ],
+   "tag": "Shifts",
+   "a": "Yes. Night & weekend saves 5.7 human minutes per ticket, day 4.0: at night the agent answers more first contacts while fewer people are on.",
+   "go": "sp-where"
+  },
+  {
+   "kw": [
+    "csat",
+    "satisfaction",
+    "slipping",
+    "happy",
+    "host"
+   ],
+   "q": "Is host CSAT slipping where the agent answers first?",
+   "tag": "Missed",
+   "a": "Not overall: the agent moves department CSAT by under 0.01 points, so the 4.26 against a 4.5 goal was a miss before it arrived. But on guest disputes CSAT drops 0.11 points when the agent answers first.",
+   "go": "sp-where"
+  },
+  {
+   "q": "Payments & Billing hasn\u2019t launched the agent. What would it gain?",
+   "kw": [
+    "payments",
+    "billing",
+    "launch",
+    "roll out",
+    "not live",
+    "without"
+   ],
+   "tag": "Not live",
+   "a": "Less than other teams: its tickets are mostly payouts and pricing, where the agent saves about 2.2 minutes per ticket, roughly 2.8 agents\u2019 time a year. Start with pricing questions only.",
+   "go": "sp-dig"
+  }
+ ],
+ "inventory": [
+  {
+   "name": "AI first-line agent",
+   "kind": "Bought",
+   "type": "Direct \u00b7 agent",
+   "writes": "First reply, resolution or hand-off summary on the ticket",
+   "cost": 180000
+  },
+  {
+   "name": "Reply copilot",
+   "kind": "Bought",
+   "type": "Indirect \u00b7 assists people",
+   "writes": "Draft marked AI-drafted",
+   "cost": 64000
+  },
+  {
+   "name": "KB article summarizer",
+   "kind": "Built",
+   "type": "Indirect \u00b7 material",
+   "writes": "Summary attached to KB link",
+   "cost": 18000
+  }
+ ],
+ "decisions": [
+  [
+   "AI first-line agent",
+   "Expand, with rules",
+   "Keep it first on bookings, account and listing tickets; route guest disputes straight to people."
+  ],
+  [
+   "Payments & Billing",
+   "Pilot on pricing only",
+   "Payout tickets gain little; pricing questions do."
+  ],
+  [
+   "Night & weekend shift",
+   "Re-plan staffing",
+   "The agent covers most first contacts at night; move hours to the day peak."
+  ],
+  [
+   "KB article summarizer",
+   "Fold into the KB tool",
+   "Duplicates the knowledge-base tool\u2019s own summaries; $18K a year."
+  ],
+  [
+   "Reply copilot",
+   "Test",
+   "Its lift is mixed into the agent\u2019s hand-offs; a six-week holdout separates them."
+  ]
+ ],
+ "truth": {
+  "min_effect_live_mean": 15.5
+ }
+}
