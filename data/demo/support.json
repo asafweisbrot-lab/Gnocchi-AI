@@ -2,38 +2,38 @@
  "name": "Support",
  "crumb": "Reports / AI impact / Support org \u00b7 FY2025",
  "company": "A hospitality platform for small property owners",
- "lead": "Gnocchi read the ticketing system, the support targets and the AI agent\u2019s conversation logs. The agent answers hosts first and hands what it can\u2019t solve to one of 200 human agents in six teams.",
+ "lead": "Gnocchi read the ticketing system, the support targets and the AI agent\u2019s conversation logs. The agent answers hosts first and hands what it can\u2019t solve to one of 200 human agents in six support teams.",
  "agent": "AI first-line agent",
  "headcount": 200,
  "tickets": 720000,
  "teams": [
   {
-   "team": "EMEA English",
+   "team": "EMEA English support",
    "headcount": 45,
    "live": 3
   },
   {
-   "team": "EMEA Southern",
+   "team": "EMEA Southern support",
    "headcount": 35,
    "live": 5
   },
   {
-   "team": "Americas",
+   "team": "Americas support",
    "headcount": 50,
    "live": 6
   },
   {
-   "team": "APAC",
+   "team": "APAC support",
    "headcount": 30,
    "live": 9
   },
   {
-   "team": "Onboarding",
+   "team": "Onboarding support",
    "headcount": 15,
    "live": 4
   },
   {
-   "team": "Payments & Billing",
+   "team": "Payments & Billing support",
    "headcount": 25,
    "live": null
   }
@@ -82,7 +82,7 @@
  ],
  "attainment": [
   {
-   "scope": "EMEA English",
+   "scope": "EMEA English support",
    "live_share": 1.0,
    "cells": {
     "ttr": {
@@ -123,7 +123,7 @@
    }
   },
   {
-   "scope": "EMEA Southern",
+   "scope": "EMEA Southern support",
    "live_share": 1.0,
    "cells": {
     "ttr": {
@@ -164,7 +164,7 @@
    }
   },
   {
-   "scope": "Americas",
+   "scope": "Americas support",
    "live_share": 1.0,
    "cells": {
     "ttr": {
@@ -205,7 +205,7 @@
    }
   },
   {
-   "scope": "APAC",
+   "scope": "APAC support",
    "live_share": 1.0,
    "cells": {
     "ttr": {
@@ -246,7 +246,7 @@
    }
   },
   {
-   "scope": "Onboarding",
+   "scope": "Onboarding support",
    "live_share": 1.0,
    "cells": {
     "ttr": {
@@ -287,7 +287,7 @@
    }
   },
   {
-   "scope": "Payments & Billing",
+   "scope": "Payments & Billing support",
    "live_share": 0.0,
    "cells": {
     "ttr": {
@@ -405,27 +405,27 @@
  "fte_run": 40.4,
  "fte_year": 25.6,
  "by_team": {
-  "EMEA English": [
+  "EMEA English support": [
    -5.44465349765608,
    -5.8794143575847615,
    -5.009261436042571
   ],
-  "EMEA Southern": [
+  "EMEA Southern support": [
    -4.266912637416793,
    -4.6810282057854025,
    -3.8718650104429737
   ],
-  "Americas": [
+  "Americas support": [
    -4.206704560606515,
    -4.556525839971677,
    -3.901488487374437
   ],
-  "APAC": [
+  "APAC support": [
    -3.3756652001382537,
    -3.674532465887301,
    -2.8661470120056185
   ],
-  "Onboarding": [
+  "Onboarding support": [
    -7.206988558347146,
    -7.783061759430257,
    -6.834314415476139
@@ -624,11 +624,11 @@
     "save"
    ],
    "tag": "Capacity",
-   "a": "About 40 of 200 agents\u2019 handling time at the Q4 run rate (26 averaged over 2025, as teams went live), from 4.4 fewer human minutes per ticket. Payments & Billing, without the agent, saw none of it.",
+   "a": "About 40 of 200 agents\u2019 handling time at the Q4 run rate (26 averaged over 2025, as teams went live), from 4.4 fewer human minutes per ticket. The Payments & Billing support team, without the agent, saw none of it.",
    "go": "sp-dept"
   },
   {
-   "q": "Did the AI agent get EMEA English over its median time to resolution target?",
+   "q": "Did the AI agent get the EMEA English support team over its median time to resolution target?",
    "kw": [
     "over the line",
     "emea",
@@ -636,7 +636,7 @@
     "reach"
    ],
    "tag": "Hit thanks to the agent",
-   "a": "Yes. EMEA English reached 9.5 h against a goal of 12.0 h; without the agent Gnocchi estimates 22.6 h, a miss.",
+   "a": "Yes. The EMEA English support team reached 9.5 h against a goal of 12.0 h; without the agent Gnocchi estimates 22.6 h, a miss.",
    "go": "sp-targets"
   },
   {
@@ -646,9 +646,9 @@
     "miss",
     "slow"
    ],
-   "q": "APAC missed the median time to resolution target. Was the AI agent part of the problem?",
+   "q": "The APAC support team missed the median time to resolution target. Was the AI agent part of the problem?",
    "tag": "Missed",
-   "a": "No. The agent went live in APAC only in September; it narrowed the gap (32.4 h without it, 16.5 h with it) but APAC started from the slowest queue and had only one quarter with the agent.",
+   "a": "No. The agent went live for APAC support only in September; it narrowed the gap (32.4 h without it, 16.5 h with it) but APAC support started from the slowest queue and had only one quarter with the agent.",
    "go": "sp-targets"
   },
   {
@@ -660,7 +660,7 @@
    ],
    "q": "First-contact resolution missed 70% across the department. How far did the AI agent get us?",
    "tag": "Missed",
-   "a": "Most of the way: 66% with the agent, about 58% without it. Onboarding passed 70%; the rest stalled on payout and dispute tickets the agent can\u2019t close.",
+   "a": "Most of the way: 66% with the agent, about 58% without it. The Onboarding support team passed 70%; the rest stalled on payout and dispute tickets the agent can\u2019t close.",
    "go": "sp-targets"
   },
   {
@@ -704,7 +704,7 @@
    "go": "sp-where"
   },
   {
-   "q": "Payments & Billing hasn\u2019t launched the agent. What would it gain?",
+   "q": "The Payments & Billing support team hasn\u2019t launched the agent. What would it gain?",
    "kw": [
     "payments",
     "billing",
@@ -748,12 +748,12 @@
    "Keep it first on bookings, account and listing tickets; route guest disputes straight to people."
   ],
   [
-   "Payments & Billing",
+   "Payments & Billing support team",
    "Pilot on pricing only",
    "Payout tickets gain little; pricing questions do."
   ],
   [
-   "Night & weekend shift",
+   "Night & weekend support shift",
    "Re-plan staffing",
    "The agent covers most first contacts at night; move hours to the day peak."
   ],

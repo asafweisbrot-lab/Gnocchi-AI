@@ -23,8 +23,8 @@ from gnocchi.synth.common import ROOT
 OUT = ROOT / "data" / "demo" / "support.json"
 
 TEAMS = {  # headcount, launch month of the AI agent (None = never), resolution speed factor
-    "EMEA English": (45, 3, 0.9), "EMEA Southern": (35, 5, 1.0), "Americas": (50, 6, 1.0),
-    "APAC": (30, 9, 1.35), "Onboarding": (15, 4, 0.85), "Payments & Billing": (25, None, 1.1)}
+    "EMEA English support": (45, 3, 0.9), "EMEA Southern support": (35, 5, 1.0), "Americas support": (50, 6, 1.0),
+    "APAC support": (30, 9, 1.35), "Onboarding support": (15, 4, 0.85), "Payments & Billing support": (25, None, 1.1)}
 SHIFTS = {"Day": (0.55, 1.0, 1.0), "Evening": (0.30, 1.2, 1.05), "Night & weekend": (0.15, 1.9, 1.15)}  # share, resolution x, touch x
 TYPES = {  # mix, human min, resolution h, base FCR, base CSAT, escalation, AI resolve share, handoff minutes x, CSAT shift when AI first
     "Booking changes":        (0.22, 14, 10, 0.62, 4.45, 0.06, 0.55, 0.85, +0.04),
@@ -34,8 +34,8 @@ TYPES = {  # mix, human min, resolution h, base FCR, base CSAT, escalation, AI r
     "Payouts & payments":     (0.18, 26, 30, 0.45, 4.10, 0.14, 0.12, 1.08, -0.06),
     "Guest disputes & damage": (0.13, 38, 48, 0.30, 3.90, 0.22, 0.04, 1.00, -0.12),
     "Pricing & fees":         (0.10, 16, 12, 0.60, 4.35, 0.07, 0.40, 0.88, +0.01)}
-TEAM_MIX = {"Payments & Billing": {"Payouts & payments": 0.6, "Pricing & fees": 0.3, "Booking changes": 0.1},
-            "Onboarding": {"Listing setup": 0.5, "Account & login": 0.2, "Calendar & channel sync": 0.2, "Booking changes": 0.1}}
+TEAM_MIX = {"Payments & Billing support": {"Payouts & payments": 0.6, "Pricing & fees": 0.3, "Booking changes": 0.1},
+            "Onboarding support": {"Listing setup": 0.5, "Account & login": 0.2, "Calendar & channel sync": 0.2, "Booking changes": 0.1}}
 TARGETS = [
     {"id": "ttr", "kr": "Cut median time to resolution under 12 hours", "metric": "Median time to resolution", "unit": "h", "goal": 12.0, "better": "low"},
     {"id": "fcr", "kr": "Raise first-contact resolution to 70%", "metric": "First-contact resolution", "unit": "%", "goal": 70.0, "better": "high"},
@@ -186,7 +186,7 @@ def main() -> None:
     exc = {"types": common,
            "touched": stats(q4[(q4.ai_touched == 1) & q4.type.isin(common)]),
            "before": stats(df[(df.ai_live == 0) & (df.team.isin(treated)) & df.type.isin(common)]),
-           "without": stats(q4[(q4.team == "Payments & Billing") & q4.type.isin(common)])}
+           "without": stats(q4[(q4.team == "Payments & Billing support") & q4.type.isin(common)])}
     exc_by_type = []
     for t in TYPES:
         a = q4[(q4.ai_touched == 1) & (q4.type == t)]; b = df[(df.ai_live == 0) & df.team.isin(treated) & (df.type == t)]
@@ -211,18 +211,18 @@ def main() -> None:
     over = [(s, k) for s in treated for k in T if cell(s, k)["verdict"] == "Agent got it over the line"]
     if over:
         s, k = over[0]; c = cell(s, k)
-        raised.append({"q": f"Did the AI agent get {s} over its {T[k]['metric'].lower()} target?", "kw": ["over the line","emea","hit","reach"], "tag": "Hit thanks to the agent",
-                       "a": f"Yes. {s} reached {fmt(k, c['v'])} against a goal of {fmt(k, T[k]['goal'])}; without the agent Gnocchi estimates {fmt(k, c['wo'])}, a miss.", "go": "sp-targets"})
+        raised.append({"q": f"Did the AI agent get the {s} team over its {T[k]['metric'].lower()} target?", "kw": ["over the line","emea","hit","reach"], "tag": "Hit thanks to the agent",
+                       "a": f"Yes. The {s} team reached {fmt(k, c['v'])} against a goal of {fmt(k, T[k]['goal'])}; without the agent Gnocchi estimates {fmt(k, c['wo'])}, a miss.", "go": "sp-targets"})
     miss = [(s, k) for s in teams for k in T if not cell(s, k)["hit"]]
-    apac = [k for s, k in miss if s == "APAC"]
+    apac = [k for s, k in miss if s == "APAC support"]
     if apac:
-        k = apac[0]; c = cell("APAC", k)
-        raised.append({"kw": ["apac","asia","miss","slow"], "q": f"APAC missed the {T[k]['metric'].lower()} target. Was the AI agent part of the problem?", "tag": "Missed",
-                       "a": f"No. The agent went live in APAC only in September; it narrowed the gap ({fmt(k, c['wo'])} without it, {fmt(k, c['v'])} with it) but APAC started from the slowest queue and had only one quarter with the agent.", "go": "sp-targets"})
-    raised[0]["a"] = f"About {fte_run:.0f} of 200 agents’ handling time at the Q4 run rate ({fte_year:.0f} averaged over 2025, as teams went live), from {-dept['human_min']['est']:.1f} fewer human minutes per ticket. Payments & Billing, without the agent, saw none of it."
+        k = apac[0]; c = cell("APAC support", k)
+        raised.append({"kw": ["apac","asia","miss","slow"], "q": f"The APAC support team missed the {T[k]['metric'].lower()} target. Was the AI agent part of the problem?", "tag": "Missed",
+                       "a": f"No. The agent went live for APAC support only in September; it narrowed the gap ({fmt(k, c['wo'])} without it, {fmt(k, c['v'])} with it) but APAC support started from the slowest queue and had only one quarter with the agent.", "go": "sp-targets"})
+    raised[0]["a"] = f"About {fte_run:.0f} of 200 agents’ handling time at the Q4 run rate ({fte_year:.0f} averaged over 2025, as teams went live), from {-dept['human_min']['est']:.1f} fewer human minutes per ticket. The Payments & Billing support team, without the agent, saw none of it."
     c = cell("Department", "fcr")
     raised.append({"kw": ["first-contact","fcr","first contact","70%"], "q": "First-contact resolution missed 70% across the department. How far did the AI agent get us?", "tag": "Missed",
-                   "a": f"Most of the way: {c['v']:.0f}% with the agent, about {c['wo']:.0f}% without it. Onboarding passed 70%; the rest stalled on payout and dispute tickets the agent can’t close.", "go": "sp-targets"})
+                   "a": f"Most of the way: {c['v']:.0f}% with the agent, about {c['wo']:.0f}% without it. The Onboarding support team passed 70%; the rest stalled on payout and dispute tickets the agent can’t close.", "go": "sp-targets"})
     worst = min(by_type.items(), key=lambda kv: -kv[1][0])
     best = max(by_type.items(), key=lambda kv: -kv[1][0])
     raised.append({"q": "Which ticket types is the agent good at, and where should it hand off sooner?", "kw": ["ticket type","type","good at","hand off","dispute","payout","booking"], "tag": "Ticket types",
@@ -233,15 +233,15 @@ def main() -> None:
     c = cell("Department", "csat")
     raised.append({"kw": ["csat","satisfaction","slipping","happy","host"], "q": "Is host CSAT slipping where the agent answers first?", "tag": "Hit" if c["hit"] else "Missed",
                    "a": f"Not overall: the agent moves department CSAT by {('under 0.01' if abs(dept['csat']['est']) < 0.01 else format(dept['csat']['est'], '+.2f'))} points, so the 4.26 against a 4.5 goal was a miss before it arrived. But on guest disputes CSAT drops {-by_type_csat['Guest disputes & damage'][0]:.2f} points when the agent answers first.", "go": "sp-where"})
-    pay_types = df[df.team == "Payments & Billing"].type.value_counts(normalize=True)
+    pay_types = df[df.team == "Payments & Billing support"].type.value_counts(normalize=True)
     gain = -sum(pay_types.get(t, 0) * by_type[t][0] for t in TYPES)
-    pb_vol = int((q4.team == "Payments & Billing").sum() * 4 * W)
-    raised.append({"q": "Payments & Billing hasn’t launched the agent. What would it gain?", "kw": ["payments","billing","launch","roll out","not live","without"], "tag": "Not live",
+    pb_vol = int((q4.team == "Payments & Billing support").sum() * 4 * W)
+    raised.append({"q": "The Payments & Billing support team hasn’t launched the agent. What would it gain?", "kw": ["payments","billing","launch","roll out","not live","without"], "tag": "Not live",
                    "a": f"Less than other teams: its tickets are mostly payouts and pricing, where the agent saves about {gain:.1f} minutes per ticket, roughly {gain * pb_vol / 60 / FTE_HOURS:.1f} agents’ time a year. Start with pricing questions only.", "go": "sp-dig"})
     out = {
         "name": "Support", "crumb": "Reports / AI impact / Support org · FY2025",
         "company": "A hospitality platform for small property owners",
-        "lead": "Gnocchi read the ticketing system, the support targets and the AI agent’s conversation logs. The agent answers hosts first and hands what it can’t solve to one of 200 human agents in six teams.",
+        "lead": "Gnocchi read the ticketing system, the support targets and the AI agent’s conversation logs. The agent answers hosts first and hands what it can’t solve to one of 200 human agents in six support teams.",
         "agent": "AI first-line agent", "headcount": 200, "tickets": int(len(df) * W),
         "teams": [{"team": t, "headcount": TEAMS[t][0], "live": TEAMS[t][1]} for t in teams],
         "targets": TARGETS, "attainment": att, "dept": dept, "base_min": round(float(base_min), 1),
@@ -254,8 +254,8 @@ def main() -> None:
             {"name": "KB article summarizer", "kind": "Built", "type": "Indirect · material", "writes": "Summary attached to KB link", "cost": 18000}],
         "decisions": [
             ["AI first-line agent", "Expand, with rules", "Keep it first on bookings, account and listing tickets; route guest disputes straight to people."],
-            ["Payments & Billing", "Pilot on pricing only", "Payout tickets gain little; pricing questions do."],
-            ["Night & weekend shift", "Re-plan staffing", "The agent covers most first contacts at night; move hours to the day peak."],
+            ["Payments & Billing support team", "Pilot on pricing only", "Payout tickets gain little; pricing questions do."],
+            ["Night & weekend support shift", "Re-plan staffing", "The agent covers most first contacts at night; move hours to the day peak."],
             ["KB article summarizer", "Fold into the KB tool", "Duplicates the knowledge-base tool’s own summaries; $18K a year."],
             ["Reply copilot", "Test", "Its lift is mixed into the agent’s hand-offs; a six-week holdout separates them."]],
         "truth": {"min_effect_live_mean": round(truth_min, 1)},
