@@ -10,3 +10,8 @@ out_dir      = "/path/outside/repo/out"
 "Dec 1–5"   = "2026-12-01"
 "Dec 6–10"  = "2026-12-06"
 "Dec 11–16" = "2026-12-11"
+
+# Monday initial -> Genie requester. For linking only; never report per person.
+# The real mapping lives only in config.local.toml (git-ignored).
+[linking.monday_to_genie]
+# X = "user N"
