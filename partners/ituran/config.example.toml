@@ -1,0 +1,12 @@
+# Copy to config.local.toml (git-ignored) and point at local copies of the Drive files.
+# Raw partner data never goes in this repository.
+[paths]
+genie_log    = "/path/outside/repo/genie_code_tacers_20261216.csv"
+monday_log   = "/path/outside/repo/Main_Ongoing_activity_log_anonymized.xlsx"
+llm_labels   = "/path/outside/repo/llm"          # labels_*.json written by the LLM labeling step
+out_dir      = "/path/outside/repo/out"
+
+[periods]  # inclusive start dates, UTC
+"Dec 1–5"   = "2026-12-01"
+"Dec 6–10"  = "2026-12-06"
+"Dec 11–16" = "2026-12-11"
